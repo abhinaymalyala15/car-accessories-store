@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   LIGHT PREMIUM THEME — white + black + red
+   ============================================ */
+@layer base {
+    html {
+        @apply scroll-smooth;
+    }
+    body {
+        @apply bg-surface text-content-primary antialiased;
+        font-feature-settings: 'kern' 1, 'liga' 1;
+        letter-spacing: -0.011em;
+    }
+    select option {
+        background-color: #ffffff;
+        color: #111111;
+    }
+    h1, .heading-1 {
+        @apply font-display text-3xl font-semibold tracking-tight text-content-primary sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12];
+    }
+    h2, .heading-2 {
+        @apply font-display text-2xl font-semibold tracking-tight text-content-primary sm:text-3xl sm:leading-snug;
+    }
+    h3, .heading-3 {
+        @apply font-display text-lg font-semibold tracking-tight text-content-primary sm:text-xl sm:leading-snug;
+    }
+    .body {
+        @apply text-[15px] leading-[1.7] text-content-secondary sm:text-base;
+    }
+    .body-sm {
+        @apply text-sm leading-relaxed text-content-secondary;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center rounded-lg font-semibold transition-all duration-300 ease-smooth focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2 focus:ring-offset-white disabled:pointer-events-none disabled:opacity-50;
+    }
+    .btn-sm {
+        @apply px-3.5 py-2 text-sm;
+    }
+    .btn-md {
+        @apply px-5 py-3 text-sm;
+    }
+    .btn-lg {
+        @apply px-8 py-4 text-base;
+    }
+
+    .btn-primary {
+        @apply btn btn-md bg-accent-500 text-white shadow-sm hover:scale-[1.01] hover:bg-accent-600 hover:shadow-md active:scale-[0.99];
+    }
+    .btn-primary.btn-sm { @apply px-3.5 py-2 text-sm; }
+    .btn-primary.btn-lg { @apply px-8 py-4 text-base; }
+
+    .btn-secondary {
+        @apply btn btn-md border border-border bg-white text-content-primary hover:scale-[1.02] hover:border-content-primary/20 hover:bg-surface-light focus:ring-content-primary/20;
+    }
+
+    .btn-outline-light {
+        @apply btn btn-md border border-white/80 bg-white/10 text-white backdrop-blur-sm hover:scale-[1.02] hover:bg-white/20 focus:ring-white/50;
+    }
+
+    .btn-outline-dark {
+        @apply btn btn-md border-2 border-content-primary bg-transparent text-content-primary hover:scale-[1.02] hover:border-accent-500 hover:text-accent-500 focus:ring-accent-500;
+    }
+    .btn-outline-dark.btn-lg {
+        @apply px-8 py-4 text-base;
+    }
+
+    .btn-ghost {
+        @apply btn btn-md bg-transparent text-content-primary hover:bg-surface-light focus:ring-accent-500;
+    }
+
+    .btn-danger {
+        @apply btn px-3 py-2 text-sm text-red-600 transition hover:bg-red-50 hover:text-red-700 focus:ring-red-500;
+    }
+
+    .section-spacing {
+        @apply py-20 sm:py-24 lg:py-32;
+    }
+    .section-spacing-sm {
+        @apply py-12 sm:py-16 lg:py-20;
+    }
+    .section-title {
+        @apply font-display text-2xl font-semibold tracking-tight text-content-primary sm:text-3xl lg:text-[2rem] lg:leading-tight;
+    }
+    .section-title-left {
+        @apply section-title text-left;
+    }
+    .section-title-center {
+        @apply section-title text-center;
+    }
+    .section-subtitle {
+        @apply mt-4 max-w-2xl text-base leading-[1.65] text-content-secondary sm:text-[17px];
+    }
+
+    .breadcrumb-bar {
+        @apply border-b border-border bg-surface-light;
+    }
+    .breadcrumb-bar-inner {
+        @apply container-default py-5 sm:py-6;
+    }
+    .breadcrumb-trail {
+        @apply flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px] font-medium leading-normal tracking-wide text-content-secondary;
+    }
+
+    .container-narrow {
+        @apply mx-auto max-w-3xl px-5 sm:px-8 lg:px-10;
+    }
+    .container-default {
+        @apply mx-auto max-w-7xl px-5 sm:px-8 lg:px-12;
+    }
+    .container-wide {
+        @apply mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12;
+    }
+
+    .aspect-product { @apply aspect-[4/3]; }
+    .aspect-product-square { @apply aspect-square; }
+    .aspect-banner { @apply aspect-[21/9]; }
+    .grid-product-list {
+        @apply grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4 lg:gap-12;
+    }
+    .grid-category {
+        @apply grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4;
+    }
+
+    .card-base {
+        @apply rounded-xl border border-border bg-white shadow-card transition-all duration-300 ease-smooth;
+    }
+    .card-base:hover {
+        @apply -translate-y-0.5 border-border shadow-card-hover;
+    }
+    .card-promo {
+        @apply rounded-xl border border-border bg-white p-6 shadow-card transition-all duration-300 ease-smooth hover:-translate-y-1 hover:shadow-card-hover;
+    }
+
+    .input-field {
+        @apply w-full rounded-lg border border-border bg-surface-light px-4 py-3.5 text-content-primary placeholder:text-content-muted shadow-inner-soft transition duration-300 ease-smooth focus:border-accent-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent-500/20;
+    }
+    .select-field {
+        @apply w-full rounded-lg border border-border bg-surface-light px-4 py-3.5 text-content-primary shadow-inner-soft transition duration-300 ease-smooth focus:border-accent-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent-500/20;
+    }
+
+    .link-hover {
+        @apply transition-colors duration-300 ease-smooth hover:text-accent-500;
+    }
+
+    .nav-link {
+        @apply border-b-2 border-transparent pb-3.5 text-sm font-semibold tracking-wide text-content-secondary transition duration-300 ease-smooth hover:text-content-primary;
+    }
+    .nav-link-active {
+        @apply border-accent-500 text-content-primary;
+    }
+
+    .effect-zoom {
+        @apply transition-transform duration-500 ease-smooth;
+    }
+    .effect-zoom:hover {
+        transform: scale(1.03);
+    }
+    .effect-zoom:active {
+        transform: scale(1.01);
+    }
+    .effect-zoom-inner {
+        @apply transition-transform duration-700 ease-smooth;
+    }
+    .effect-zoom:hover .effect-zoom-inner {
+        transform: scale(1.06);
+    }
+    .effect-lift {
+        @apply transition-all duration-300 ease-smooth;
+    }
+    .effect-lift:hover {
+        @apply -translate-y-1 shadow-card-hover;
+    }
+    .effect-product-img {
+        @apply transition-transform duration-500 ease-smooth;
+    }
+    .group:hover .effect-product-img {
+        transform: scale(1.08);
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tilt-card-body {
+        transform: none !important;
+    }
+}
+
+.site-section {
+    @apply border-b border-border bg-white;
+}
+.site-section-inner {
+    @apply container-default py-16 sm:py-20 lg:py-28;
+}
+.site-section-premium {
+    @apply border-b border-border bg-white;
+}
+.site-section-inner-premium {
+    @apply mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-32;
+}
+.section-heading-group {
+    @apply space-y-4;
+}
+
+/* Product detail — readable long-form */
+.prose-pdp {
+    @apply max-w-prose text-[15px] leading-[1.75] text-content-secondary;
+}
+.prose-pdp p {
+    @apply mb-4 last:mb-0;
+}
+.product-card-content {
+    @apply text-left;
+}
+.product-card-content h3,
+.product-card-content p,
+.product-card-content .flex {
+    @apply text-left;
+}
